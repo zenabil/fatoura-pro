@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فاتورة برو — فواتير احترافية للمستقلين والشركات الصغيرة</title>
+  <meta name="description" content="أنشئ فواتير احترافية مجاناً في أقل من دقيقة. احسب الضريبة والخصم، صدّر PDF، واحفظ فواتيرك بدون تسجيل." />
+  <link rel="canonical" href="https://your-domain.example/landing.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{--brand:#5b4bdb;--brand2:#8b6cf0;--ink:#16203a;--muted:#66708c;--bg:#f5f7fc;--line:#e4e8f2;--accent:#19b3a6}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Tajawal',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+    a{text-decoration:none;color:inherit}
+    .container{max-width:1080px;margin:auto;padding:0 22px}
+    header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .logo{font-weight:800;font-size:22px}.logo span{color:var(--brand)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--brand);color:#fff;padding:11px 22px;border-radius:10px;font-weight:700;font-size:15px}
+    .btn:hover{background:#4637b8}
+    .hero{background:linear-gradient(160deg,#f0edff,#f7f9ff 60%,#eafaf6);text-align:center;padding:78px 0 70px}
+    .tag{display:inline-block;background:#eeebff;color:var(--brand);font-weight:700;font-size:13px;padding:6px 16px;border-radius:99px;margin-bottom:18px}
+    .hero h1{font-size:clamp(30px,5vw,52px);line-height:1.2;font-weight:800}
+    .hero h1 em{color:var(--brand);font-style:normal}
+    .hero p{color:var(--muted);font-size:18px;max-width:650px;margin:18px auto 26px}
+    .hero .btn{font-size:17px;padding:14px 30px}
+    .mini{font-size:13px;color:var(--muted);margin-top:14px}
+    section{padding:64px 0}
+    h2{font-size:clamp(26px,4vw,36px);text-align:center;margin-bottom:12px}
+    .sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 38px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 8px 24px rgba(30,40,80,.05)}
+    .card .ic{font-size:28px;margin-bottom:10px}
+    .card h3{font-size:19px;margin-bottom:6px}
+    .card p{color:var(--muted);font-size:14px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+    .step{background:#fff;border-radius:16px;padding:26px;border:1px solid var(--line);position:relative}
+    .step::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;right:24px;background:var(--brand);color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800}
+    .pricing{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:760px;margin:auto}
+    .plan{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;text-align:center}
+    .plan.pro{border:2px solid var(--brand);box-shadow:0 12px 30px rgba(91,75,219,.15)}
+    .plan h3{font-size:22px}.plan .price{font-size:36px;font-weight:800;margin:12px 0;color:var(--brand)}
+    .plan ul{list-style:none;display:grid;gap:9px;margin:18px 0 24px;text-align:right;font-size:14px}
+    .plan li::before{content:'✓';color:var(--accent);font-weight:800;margin-left:8px}
+    .plan .btn{width:100%}
+    .btn.alt{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+    .faq{max-width:760px;margin:auto;display:grid;gap:12px}
+    details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+    summary{font-weight:700;cursor:pointer}
+    details p{color:var(--muted);margin-top:10px;font-size:14px}
+    .cta{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;text-align:center;border-radius:20px;padding:50px 24px;margin:20px auto}
+    .cta h2{color:#fff}.cta p{opacity:.9;margin-bottom:22px}
+    .cta .btn{background:#fff;color:var(--brand)}
+    footer{text-align:center;color:var(--muted);padding:30px 20px;font-size:13px}
+    @media(max-width:760px){.grid,.steps,.pricing{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header><div class="container nav">
+    <a href="index.html" class="logo">فاتورة<span>برو</span></a>
+    <a class="btn" href="index.html">جرّب الأداة مجاناً</a>
+  </div></header>
+
+  <section class="hero"><div class="container">
+    <span class="tag">للمستقلين وأصحاب الأعمال الصغيرة</span>
+    <h1>ودّع تعقيد <em>الفواتير</em> — أنشئها في دقيقة</h1>
+    <p>بياناتك تبقى على جهازك، الحسابات تتم تلقائياً، والفاتورة جاهزة للطباعة أو PDF. لا تسجيل، لا اشتراك إجباري، ولا إعلانات مزعجة.</p>
+    <a class="btn" href="index.html">ابدأ الآن — مجاني</a>
+    <div class="mini">✓ بدون تسجيل &nbsp; ✓ بياناتك محلية &nbsp; ✓ يعمل على الجوال</div>
+  </div></section>
+
+  <section><div class="container">
+    <h2>كل ما تحتاجه لفاتورة احترافية</h2>
+    <p class="sub">صُممت الأداة لتكون بسيطة بما يكفي للاستخدام اليومي، وقوية بما يكفي لتبدو بمظهر احترافي أمام عملائك.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">⚡</div><h3>حسابات تلقائية</h3><p>الضريبة، الخصم، المجموع، والمتبقي — كلها تُحسب لحظياً دون آلة حاسبة.</p></div>
+      <div class="card"><div class="ic">🖨️</div><h3>PDF وطباعة</h3><p>صدّر فاتورة بصيغة A4 جاهزة للإرسال أو الطباعة مباشرة من المتصفح.</p></div>
+      <div class="card"><div class="ic">💾</div><h3>احفظ فواتيرك</h3><p>عد إلى أي فاتورة سابقة وعدّلها. المحفوظات تبقى في متصفحك.</p></div>
+      <div class="card"><div class="ic">💱</div><h3>8 عملات</h3><p>الريال، الدولار، اليورو، الدرهم، الجنيه، الليرة وغيرها — اختر عملتك.</p></div>
+      <div class="card"><div class="ic">🔒</div><h3>خصوصية كاملة</h3><p>لا خادم، لا رفع بيانات. كل شيء يجري داخل متصفحك فقط.</p></div>
+      <div class="card"><div class="ic">📱</div><h3>متجاوب</h3><p>واجهة عربية RTL تعمل بكفاءة على الكمبيوتر والجوال.</p></div>
+    </div>
+  </div></section>
+
+  <section><div class="container">
+    <h2>ثلاث خطوات وبس</h2>
+    <p class="sub">من فكرة إلى فاتورة جاهزة في أقل من دقيقة.</p>
+    <div class="steps">
+      <div class="step"><h3>أدخل البيانات</h3><p>بياناتك وبيانات العميل والبنود.</p></div>
+      <div class="step"><h3>راجع المعاينة</h3><p>الفاتورة تتشكل أمامك مباشرة مع كل تعديل.</p></div>
+      <div class="step"><h3>اطبع أو احفظ</h3><p>PDF جاهز، أو احفظها للعودة إليها لاحقاً.</p></div>
+    </div>
+  </div></section>
+
+  <section><div class="container">
+    <h2>أسعار بسيطة</h2>
+    <p class="sub">ابدأ مجاناً، وارتقِ فقط عندما تحتاج المزيد.</p>
+    <div class="pricing">
+      <div class="plan"><h3>المجاني</h3><div class="price">0 ر.س</div>
+        <ul><li>فواتير غير محدودة</li><li>حسابات الضريبة والخصم</li><li>تصدير PDF</li><li>الحفظ المحلي</li></ul>
+        <a class="btn alt" href="index.html">استخدمه الآن</a>
+      </div>
+      <div class="plan pro"><h3>Pro ✨</h3><div class="price">49 ر.س</div>
+        <ul><li>كل ميزات المجاني</li><li>شعارك وألوانك</li><li>فواتير محفوظة سحابة</li><li>تصدير Excel</li></ul>
+        <a class="btn" href="index.html">اطّلع على Pro</a>
+      </div>
+    </div>
+  </div></section>
+
+  <section><div class="container">
+    <h2>أسئلة شائعة</h2>
+    <div class="faq">
+      <details><summary>هل الأداة مجانية حقاً؟</summary><p>نعم. النسخة الأساسية مجانية بالكامل وتغطي إنشاء الفاتورة وتصديرها. النسخة Pro اختيارية لميزات إضافية.</p></details>
+      <details><summary>أين تُحفظ بياناتي؟</summary><p>داخل متصفحك على جهازك عبر LocalStorage. لا تُرسل بياناتك إلى أي خادم.</p></details>
+      <details><summary>كيف أحصل على PDF؟</summary><p>اضغط زر «طباعة / PDF» واختر «حفظ كـ PDF» من نافذة الطباعة في متصفحك.</p></details>
+      <details><summary>هل تعمل على الجوال؟</summary><p>نعم، الواجهة متجاوبة وتدعم الشاشات الصغيرة.</p></details>
+    </div>
+  </div></section>
+
+  <div class="container"><div class="cta">
+    <h2>ابدأ بفاتورتك الأولى الآن</h2>
+    <p>بدون تسجيل، بدون بطاقة ائتمان، وبدون وعود كاذبة.</p>
+    <a class="btn" href="index.html">افتح الأداة</a>
+  </div></div>
+
+  <footer><p>فاتورة برو — أداة مجانية للمستقلين العرب. <a href="blog/index.html">اقرأ مدونتنا</a></p></footer>
+</body>
+</html>

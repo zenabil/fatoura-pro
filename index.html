@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فاتورة برو — أنشئ فواتير احترافية في ثوانٍ</title>
+  <meta name="description" content="أداة مجانية لإنشاء فواتير احترافية للمستقلين والشركات الصغيرة. احسب، طبع، وصدّر PDF بدون تسجيل." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#" aria-label="الرئيسية">
+        <span class="brand__mark">ف</span>
+        <span class="brand__name">فاتورة<span>برو</span></span>
+      </a>
+      <div class="topbar__actions">
+        <span class="badge-free">مجاني تماماً</span>
+        <button class="btn btn--pro" id="openProBtn">ترقية إلى Pro ✨</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero__inner">
+      <p class="eyebrow">للمستقلين وأصحاب الأعمال الصغيرة</p>
+      <h1>أنشئ فاتورة <em>احترافية</em> في أقل من دقيقة</h1>
+      <p class="hero__lead">أدخل بياناتك، احسب الإجمالي تلقائياً، وصدّر فاتورة جاهزة للطباعة أو PDF. لا تسجيل، لا إعلانات مزعجة، بياناتك تبقى على جهازك.</p>
+    </div>
+  </section>
+
+  <!-- ================= WORKSPACE ================= -->
+  <main class="workspace">
+    <!-- EDITOR -->
+    <section class="editor" aria-label="محرر الفاتورة">
+      <div class="panel">
+        <div class="panel__head">
+          <h2>بيانات الفاتورة</h2>
+          <div class="history-controls">
+            <label for="savedList">الفواتير المحفوظة:</label>
+            <select id="savedList"><option value="">— جديد —</option></select>
+            <button class="icon-btn" id="deleteBtn" title="حذف الفاتورة الحالية">🗑</button>
+          </div>
+        </div>
+
+        <div class="panel__body">
+          <!-- From / To -->
+          <div class="grid-2">
+            <fieldset class="group">
+              <legend>من (البائع)</legend>
+              <label>الاسم / الشركة<input type="text" data-field="fromName" placeholder="اسمك أو اسم شركتك" /></label>
+              <label>البريد الإلكتروني<input type="email" data-field="fromEmail" placeholder="you@example.com" /></label>
+              <label>الهاتف<input type="text" data-field="fromPhone" placeholder="+966 5X XXX XXXX" /></label>
+              <label>العنوان<textarea data-field="fromAddress" rows="2" placeholder="المدينة، الشارع، البلد"></textarea></label>
+            </fieldset>
+
+            <fieldset class="group">
+              <legend>إلى (العميل)</legend>
+              <label>الاسم / الشركة<input type="text" data-field="toName" placeholder="اسم العميل" /></label>
+              <label>البريد الإلكتروني<input type="email" data-field="toEmail" placeholder="client@example.com" /></label>
+              <label>الهاتف<input type="text" data-field="toPhone" placeholder="+966 5X XXX XXXX" /></label>
+              <label>العنوان<textarea data-field="toAddress" rows="2" placeholder="المدينة، الشارع، البلد"></textarea></label>
+            </fieldset>
+          </div>
+
+          <!-- Meta -->
+          <fieldset class="group">
+            <legend>تفاصيل الفاتورة</legend>
+            <div class="grid-4">
+              <label>رقم الفاتورة<input type="text" data-field="number" placeholder="INV-001" /></label>
+              <label>تاريخ الإصدار<input type="date" data-field="date" /></label>
+              <label>تاريخ الاستحقاق<input type="date" data-field="dueDate" /></label>
+              <label>العملة
+                <select data-field="currency">
+                  <option value="SAR">ر.س (SAR)</option>
+                  <option value="USD">دولار (USD)</option>
+                  <option value="EUR">يورو (EUR)</option>
+                  <option value="AED">درهم (AED)</option>
+                  <option value="EGP">جنيه (EGP)</option>
+                  <option value="MAD">درهم مغربي (MAD)</option>
+                  <option value="TRY">ليرة (TRY)</option>
+                  <option value="GBP">جنيه إسترليني (GBP)</option>
+                </select>
+              </label>
+            </div>
+            <label>ملاحظات / شروط الدفع<textarea data-field="notes" rows="2" placeholder="شروط الدفع، رقم الحساب، أي ملاحظات..."></textarea></label>
+          </fieldset>
+
+          <!-- Items -->
+          <fieldset class="group">
+            <legend>البنود</legend>
+            <div class="items" id="itemsContainer"></div>
+            <button class="btn btn--ghost btn--full" id="addItemBtn">+ إضافة بند</button>
+          </fieldset>
+
+          <!-- Totals -->
+          <fieldset class="group">
+            <legend>الإجماليات</legend>
+            <div class="grid-3">
+              <label>ضريبة (%)<input type="number" data-field="taxRate" min="0" max="100" step="0.5" value="15" /></label>
+              <label>خصم (%)<input type="number" data-field="discountRate" min="0" max="100" step="0.5" value="0" /></label>
+              <label>مدفوع مسبقاً<input type="number" data-field="paidAmount" min="0" step="0.01" value="0" /></label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREVIEW -->
+    <section class="preview" aria-label="معاينة الفاتورة">
+      <div class="preview__bar">
+        <span>معاينة مباشرة</span>
+        <div class="preview__tools">
+          <button class="btn btn--ghost" id="saveBtn">💾 حفظ</button>
+          <button class="btn btn--ghost" id="clearBtn">جديد</button>
+          <button class="btn btn--primary" id="printBtn">🖨 طباعة / PDF</button>
+        </div>
+      </div>
+      <div class="paper-wrap">
+        <article class="paper" id="invoicePaper"></article>
+      </div>
+      <p class="preview__hint">💡 بياناتك محفوظة في متصفحك فقط — لا تُرسل لأي خادم.</p>
+    </section>
+  </main>
+
+  <!-- ================= PRO MODAL ================= -->
+  <div class="modal-overlay" id="proModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="proTitle">
+      <button class="modal__close" id="closeProBtn" aria-label="إغلاق">×</button>
+      <span class="modal__tag">نسخة Pro</span>
+      <h2 id="proTitle">استخدم فواتيرك لتنمّي أعمالك</h2>
+      <p class="modal__intro">النسخة المجانية كافية لإنشاء فاتورة جميلة. إذا كنت تتعامل مع عملاء باستمرار، Pro يوفر لك الوقت ويمنحك مظهراً احترافياً.</p>
+      <ul class="feature-list">
+        <li><span>✅</span> شعارك الخاص وألوانك على كل فاتورة</li>
+        <li><span>✅</span> فواتير غير محدودة ومحفوظة سحابة</li>
+        <li><span>✅</span> تصدير Excel وربط بوابة دفع</li>
+        <li><span>✅</span> إزالة «صُنع بفاتورة برو»</li>
+      </ul>
+      <div class="price-box">
+        <span class="price-box__amount">49 ر.س</span>
+        <span class="price-box__note">مرة واحدة — ترخيص مدى الحياة</span>
+      </div>
+      <!-- ضع رابط الدفع الخاص بك (Gumroad / PayPal / Stripe) في data-payment-url أو في app.js -->
+      <a class="btn btn--pro btn--full" id="proBuyBtn" href="#" target="_blank" rel="noopener">اشترِ نسخة Pro</a>
+      <p class="modal__fine">ادفع عبر رابط آمن. سيتم تفعيل الترخيص يدوياً خلال 24 ساعة.</p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>فاتورة برو — أداة مجانية مفتوحة المصدر. صُنع بـ ❤️ للمستقلين العرب.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
