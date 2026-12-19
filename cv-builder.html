@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>سيرة برو — اصنع سيرتك الذاتية في دقائق</title>
+<meta name="description" content="أداة عربية مجانية لإنشاء سيرة ذاتية احترافية وتصديرها PDF. بياناتك تبقى على جهازك." />
+<style>
+:root{--b:#3f5bd8;--b2:#6c82ef;--ink:#1a2340;--mut:#66708c;--line:#e4e8f2;--bg:#f5f7fc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Tajawal','Cairo',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:12px 22px;display:flex;justify-content:space-between;align-items:center}
+.top b{font-size:20px}.top b span{color:var(--b)}
+.btn{border:0;border-radius:9px;padding:9px 15px;font-weight:700;cursor:pointer;font-size:14px;background:var(--b);color:#fff}
+.btn.g{background:#eef1fb;color:var(--ink);border:1px solid var(--line)}
+.hero{text-align:center;padding:34px 20px 26px}
+.hero h1{font-size:30px}.hero p{color:var(--mut);margin-top:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.panel{background:#fff;border-radius:14px;box-shadow:0 8px 24px rgba(30,40,80,.06);overflow:hidden}
+.panel h2{font-size:17px;padding:15px 18px;border-bottom:1px solid var(--line)}
+.body{padding:18px;display:grid;gap:14px;max-height:78vh;overflow:auto}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+legend{font-weight:800;font-size:13px;color:var(--b);padding:0 5px}
+label{display:grid;gap:4px;font-size:12px;color:var(--mut);margin-bottom:9px}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;outline:none;background:#fff}
+input:focus,textarea:focus{border-color:var(--b);box-shadow:0 0 0 3px #eef1fb}
+textarea{resize:vertical;min-height:60px}
+.rep{background:var(--bg);border-radius:9px;padding:10px;margin-bottom:8px;position:relative}
+.rep button{position:absolute;top:6px;left:8px;border:0;background:#fdecef;color:#dc4c64;border-radius:6px;cursor:pointer;padding:2px 7px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line)}
+.paper{min-height:760px;padding:40px;background:#fff;color:#1d2742;font-family:'Cairo','Tajawal',sans-serif}
+.cv-name{font-size:29px;font-weight:800;color:var(--b)}
+.cv-role{color:var(--mut);font-size:15px;margin-top:2px}
+.cv-contact{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:10px 0 18px;padding-bottom:12px;border-bottom:3px solid var(--b)}
+.cv-sec{margin:18px 0}
+.cv-sec h3{font-size:14px;color:#fff;background:var(--b);display:inline-block;padding:4px 12px;border-radius:6px;margin-bottom:8px}
+.cv-item{margin-bottom:10px}
+.cv-item b{font-size:14px}.cv-item .meta{font-size:12px;color:var(--mut)}
+.cv-item p{font-size:12px;color:#3c4560;white-space:pre-line;margin-top:3px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{background:#eef1fb;color:var(--b);padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700}
+.hint{text-align:center;color:var(--mut);font-size:12px;padding:14px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.paper{padding:22px}}
+@media print{
+  .top,.hero,.editor,.tools,.hint{display:none!important}
+  body{background:#fff}.wrap{display:block;padding:0;margin:0}.panel,.paper{box-shadow:none;border:0}.paper{padding:0;min-height:auto}
+  @page{size:A4;margin:12mm}
+}
+</style>
+</head>
+<body>
+<div class="top"><b>سيرة<span>برو</span></b><button class="btn" onclick="document.getElementById('pro').hidden=false">ترقية Pro ✨</button></div>
+<div class="hero"><h1>سيرتك الذاتية جاهزة في دقائق</h1><p>أدخل بياناتك، شاهد المعاينة، وصدّر PDF. بدون تسجيل — بياناتك تبقى على جهازك.</p></div>
+
+<div class="wrap">
+  <section class="editor panel">
+    <h2>بياناتك</h2>
+    <div class="body">
+      <fieldset><legend>المعلومات الأساسية</legend>
+        <label>الاسم<input data-f="name" placeholder="اسمك الكامل" /></label>
+        <label>المسمى الوظيفي<input data-f="role" placeholder="مطوير ويب / مصمم / محاسب..." /></label>
+        <label>البريد<input data-f="email" placeholder="you@example.com" /></label>
+        <label>الهاتف<input data-f="phone" placeholder="+966 5X XXX XXXX" /></label>
+        <label>المدينة<input data-f="city" placeholder="الرياض" /></label>
+        <label>نبذة مختصرة<textarea data-f="summary" placeholder="خبرة في ..."></textarea></label>
+      </fieldset>
+      <fieldset><legend>الخبرات</legend><div id="exp"></div><button class="btn g" onclick="add('exp')">+ إضافة خبرة</button></fieldset>
+      <fieldset><legend>التعليم</legend><div id="edu"></div><button class="btn g" onclick="add('edu')">+ إضافة شهادة</button></fieldset>
+      <fieldset><legend>المهارات واللغات</legend>
+        <label>المهارات (افصل بفاصلة)<input data-f="skills" placeholder="HTML, CSS, SEO, Trello" /></label>
+        <label>اللغات (افصل بفاصلة)<input data-f="langs" placeholder="العربية (أم), الإنجليزية (جيد)" /></label>
+      </fieldset>
+    </div>
+    <div class="tools">
+      <button class="btn" onclick="window.print()">🖨 طباعة / PDF</button>
+      <button class="btn g" onclick="save()">💾 حفظ</button>
+      <button class="btn g" onclick="reset()">جديد</button>
+    </div>
+  </section>
+
+  <section class="panel"><h2>معاينة</h2><article class="paper" id="paper"></article></section>
+</div>
+<p class="hint">💡 بياناتك محفوظة في متصفحك فقط.</p>
+
+<div id="pro" hidden style="position:fixed;inset:0;background:rgba(15,20,40,.55);display:grid;place-items:center;padding:20px;z-index:9">
+  <div style="background:#fff;border-radius:16px;padding:28px;max-width:400px;text-align:center">
+    <h2>سيرة برو Pro</h2><p style="color:var(--mut);font-size:14px;margin:10px 0">ألوانك وشعارك، قوالب إضافية، وتصدير Word.</p>
+    <div style="font-size:28px;font-weight:800;color:var(--b);margin:12px">39 ر.س</div>
+    <a class="btn" href="https://gumroad.com/l/xbccmj" target="_blank" style="text-decoration:none;display:inline-block">اشترِ Pro</a>
+    <button class="btn g" onclick="document.getElementById('pro').hidden=true" style="margin-top:10px">إغلاق</button>
+  </div>
+</div>
+
+<script>
+const KEY='sirapro_v1';
+const DEFAULT={name:'',role:'',email:'',phone:'',city:'',summary:'',skills:'',langs:'',exp:[{title:'',company:'',dates:'',desc:''}],edu:[{degree:'',school:'',dates:''}]};
+let d=JSON.parse(localStorage.getItem(KEY)||'null')||structuredClone(DEFAULT);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function bindStatic(){
+  document.querySelectorAll('[data-f]').forEach(el=>{
+    el.value=d[el.dataset.f]||'';
+    el.addEventListener('input',()=>{d[el.dataset.f]=el.value;save();render()});
+  });
+}
+function add(kind){d[kind].push(kind==='exp'?{title:'',company:'',dates:'',desc:''}:{degree:'',school:'',dates:''});renderReps();save();render()}
+function renderReps(){
+  ['exp','edu'].forEach(kind=>{
+    const box=document.getElementById(kind);
+    box.innerHTML=d[kind].map((it,i)=>kind==='exp'?`
+      <div class="rep"><button onclick="del('${kind}',${i})">×</button>
+        <label>المسمى<input data-k="${kind}" data-i="${i}" data-p="title" value="${esc(it.title)}" /></label>
+        <label>الشركة<input data-k="${kind}" data-i="${i}" data-p="company" value="${esc(it.company)}" /></label>
+        <label>الفترة<input data-k="${kind}" data-i="${i}" data-p="dates" value="${esc(it.dates)}" /></label>
+        <label>الإنجازات<textarea data-k="${kind}" data-i="${i}" data-p="desc">${esc(it.desc)}</textarea></label>
+      </div>`:`
+      <div class="rep"><button onclick="del('${kind}',${i})">×</button>
+        <label>الشهادة<input data-k="${kind}" data-i="${i}" data-p="degree" value="${esc(it.degree)}" /></label>
+        <label>الجهة<input data-k="${kind}" data-i="${i}" data-p="school" value="${esc(it.school)}" /></label>
+        <label>السنة<input data-k="${kind}" data-i="${i}" data-p="dates" value="${esc(it.dates)}" /></label>
+      </div>`).join('');
+  });
+  document.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('input',()=>{
+    d[el.dataset.k][+el.dataset.i][el.dataset.p]=el.value;save();render();
+  }));
+}
+function del(kind,i){d[kind].splice(i,1);renderReps();save();render()}
+function save(){localStorage.setItem(KEY,JSON.stringify(d))}
+function reset(){if(confirm('بدء سيرة جديدة؟')){d=structuredClone(DEFAULT);bindStatic();renderReps();save();render()}}
+function render(){
+  const tags=v=>String(v||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join('');
+  document.getElementById('paper').innerHTML=`
+    <div class="cv-name">${esc(d.name)||'اسمك هنا'}</div>
+    <div class="cv-role">${esc(d.role)||'المسمى الوظيفي'}</div>
+    <div class="cv-contact">
+      ${d.email?`<span>✉ ${esc(d.email)}</span>`:''}${d.phone?`<span>☎ ${esc(d.phone)}</span>`:''}${d.city?`<span>📍 ${esc(d.city)}</span>`:''}
+    </div>
+    ${d.summary?`<div class="cv-sec"><h3>نبذة</h3><p style="font-size:12px">${esc(d.summary)}</p></div>`:''}
+    <div class="cv-sec"><h3>الخبرات</h3>${d.exp.filter(x=>x.title||x.company).map(x=>`
+      <div class="cv-item"><b>${esc(x.title)}</b>${x.company?` — ${esc(x.company)}`:''}
+      ${x.dates?`<div class="meta">${esc(x.dates)}</div>`:''}${x.desc?`<p>${esc(x.desc)}</p>`:''}</div>`).join('')||'<p style="color:#9aa2b8;font-size:12px">أضف خبراتك...</p>'}</div>
+    <div class="cv-sec"><h3>التعليم</h3>${d.edu.filter(x=>x.degree||x.school).map(x=>`
+      <div class="cv-item"><b>${esc(x.degree)}</b>${x.school?` — ${esc(x.school)}`:''}${x.dates?`<div class="meta">${esc(x.dates)}</div>`:''}</div>`).join('')||'<p style="color:#9aa2b8;font-size:12px">أضف شهاداتك...</p>'}</div>
+    <div class="cv-sec"><h3>المهارات</h3><div class="tags">${tags(d.skills)}</div></div>
+    <div class="cv-sec"><h3>اللغات</h3><div class="tags">${tags(d.langs)}</div></div>
+  `;
+}
+bindStatic();renderReps();render();
+</script>
+</body>
+</html>

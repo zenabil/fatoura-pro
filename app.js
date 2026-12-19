@@ -4,7 +4,7 @@
    ============================================================ */
 
 // ضع هنا رابط الدفع الخاص بك (Gumroad / PayPal / Stripe / بيرباي...) لتفعيل زر الشراء
-const PAYMENT_URL = "https://gumroad.com/l/your-product"; // <-- غيّر هذا الرابط
+const PAYMENT_URL = "https://gumroad.com/l/xbccmj"; // رابط منتج Pro على Gumroad
 
 const STORAGE_KEY = "invoicepro_saved_v1";
 const DRAFT_KEY = "invoicepro_draft_v1";
